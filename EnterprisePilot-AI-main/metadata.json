@@ -1,6 +1,0 @@
-{
-  "name": "EnterprisePilot AI",
-  "description": "Agentic enterprise HR operations, policy RAG, leave workflow automation with human-in-the-loop approvals, and tamper-evident audit logging.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
