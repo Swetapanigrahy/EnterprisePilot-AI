@@ -2,74 +2,109 @@
 # 🚀 EnterprisePilot AI
 ### Agentic Enterprise Operations & Workflow Automation Platform
 
-EnterprisePilot AI is an AI-powered enterprise platform that simplifies HR operations, automates employee workflows, and provides intelligent access to organizational knowledge using conversational AI.
+EnterprisePilot AI is an AI-powered enterprise operations platform designed to simplify HR processes, automate employee workflows, and provide intelligent access to organizational knowledge through conversational AI.
 
-Built with React, TypeScript, Node.js, Express.js, and Google Gemini, it integrates RAG, workflow automation, role-based access control, human-in-the-loop approvals, and audit logging.
+Built using React, TypeScript, Node.js, Express.js, and Google Gemini, the platform combines AI assistance, Retrieval-Augmented Generation (RAG), workflow automation, role-based access control, human-in-the-loop approvals, and audit logging.
 
 ## ✨ Key Features
 
-- **AI Enterprise Assistant:** Conversational AI powered by Google Gemini.
-- **RAG Knowledge Base:** Document processing, semantic embeddings, and hybrid retrieval.
-- **Workflow Automation:** AI-driven HR workflows and business rule validation.
-- **Leave Management:** Leave requests, balance tracking, and eligibility validation.
-- **Human-in-the-Loop:** Manager approvals and controlled workflow execution.
-- **Expense Management:** Employee expense claim management.
-- **Authentication:** JWT, bcrypt, and role-based access control.
-- **Analytics Dashboard:** Workflow metrics and approval tracking.
-- **Audit Logging:** SHA-256 hash-chained audit records.
+- **AI Enterprise Assistant:** Conversational AI powered by Google Gemini for understanding employee requests and providing contextual responses.
+- **RAG Knowledge Management:** Document processing, semantic embeddings, hybrid retrieval, and policy-based responses.
+- **Workflow Automation:** AI-driven workflow execution, business rule validation, and automated HR operations.
+- **Leave Management:** Leave requests, balance tracking, eligibility validation, and conflict detection.
+- **Human-in-the-Loop Approvals:** Manager and HR approval workflows with controlled execution.
+- **Expense Management:** Employee expense claim submission and management.
+- **Authentication & Security:** JWT authentication, bcrypt password hashing, and Role-Based Access Control (RBAC).
+- **Analytics Dashboard:** Employee dashboards, approval tracking, and workflow insights.
+- **Audit Logging:** SHA-256 hash-chained audit records and operation traceability.
 
 ## 🛠️ Tech Stack
 
 | Category | Technologies |
 |---|---|
-| Frontend | React, TypeScript, Vite |
+| Frontend | React 19, TypeScript |
+| Build Tool | Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js, Express.js |
-| AI | Google Gemini API |
-| RAG | Gemini Embeddings, Hybrid Retrieval, MMR |
-| Authentication | JWT, bcryptjs |
+| AI Integration | Google Gemini API |
+| RAG | Gemini Embeddings, Hybrid Retrieval, Cosine Similarity, MMR |
+| Authentication | JWT, bcryptjs, Cookie Parser |
 | Validation | Zod |
-| Visualization | Recharts |
+| Data Visualization | Recharts |
 | File Processing | Multer |
 | Package Manager | npm |
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
 ```text
-React + TypeScript (Frontend)
-          |
-          v
-    Express Backend
-          |
-    +-----+------+
-    |     |      |
-    v     v      v
- Gemini  RAG   HR Workflows
-    |     |      |
-    +-----+------+
-          |
-          v
-   Data Persistence
+             React + TypeScript
+                     |
+                     v
+               Express Backend
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+       Gemini AI   RAG Engine  HR Workflows
+          |          |          |
+          +----------+----------+
+                     |
+                     v
+               Data Storage
 ```
 
-## ⚙️ Local Setup
+## 📂 Project Structure
 
-**1. Clone the repository**
+```text
+EnterprisePilot-AI/
+│
+├── docs/
+├── server/
+│   ├── agent.ts
+│   ├── auth.ts
+│   ├── audit.ts
+│   ├── gemini.ts
+│   ├── leave.ts
+│   ├── rag.ts
+│   └── store.ts
+│
+├── src/
+│   ├── components/
+│   ├── lib/
+│   ├── shared/
+│   └── App.tsx
+│
+├── server.ts
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js 22+
+- npm
+- Google Gemini API Key
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Swetapanigrahy/EnterprisePilot-AI.git
 cd EnterprisePilot-AI
 ```
 
-**2. Install dependencies**
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-**3. Configure environment variables**
+### 3. Configure Environment Variables
 
-Create a `.env` file:
+Create a `.env` file in the root directory.
 
 ```env
 PORT=3000
@@ -77,13 +112,15 @@ GEMINI_API_KEY=your_gemini_api_key
 JWT_SECRET=your_secure_random_secret
 ```
 
-**4. Run the application**
+Keep your API keys and secrets private. Never commit your `.env` file to GitHub.
+
+### 4. Run Locally
 
 ```bash
 npm run dev
 ```
 
-**5. Build the application**
+### 5. Build for Production
 
 ```bash
 npm run build
@@ -91,10 +128,11 @@ npm run build
 
 ## ☁️ Deployment on Render
 
-The application is deployed using Render Web Services.
+EnterprisePilot AI is deployed using **Render Web Services** with the Node.js runtime.
 
-| Setting | Value |
+| Configuration | Value |
 |---|---|
+| Service Type | Web Service |
 | Runtime | Node |
 | Region | Singapore |
 | Branch | main |
@@ -102,27 +140,44 @@ The application is deployed using Render Web Services.
 | Start Command | `npm start` |
 | Instance Type | Free (testing) |
 
-**Environment Variables:**
+### Environment Variables
 
-- `NODE_VERSION=22`
-- `NODE_ENV=production`
-- `GEMINI_API_KEY`
-- `JWT_SECRET`
+Configure the following in your Render dashboard:
 
-Add the required environment variables in your Render dashboard.
+```env
+NODE_VERSION=22
+NODE_ENV=production
+GEMINI_API_KEY=your_gemini_api_key
+JWT_SECRET=your_secure_random_secret
+```
+
+Add any other environment variables required by your application.
 
 ## 🔐 User Roles
 
-- **Employee:** Manage leave requests, expenses, and policies.
+- **Employee:** Submit leave requests, manage expenses, and access organizational policies.
 - **Manager:** Review and approve employee requests.
-- **HR Admin:** Manage enterprise HR operations.
+- **HR Admin:** Manage HR operations, policies, and administrative workflows.
+
+## 🔒 Security
+
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-Based Access Control.
+- Protected API endpoints.
+- Input validation using Zod.
+- AI request rate limiting.
+- Human approval for sensitive operations.
+- Hash-chained audit logging.
+- Environment-based secret management.
 
 ## 🚀 Future Enhancements
 
 - Production-grade database integration.
-- Advanced AI agent orchestration.
-- Enterprise SSO integration.
-- Enhanced monitoring and cloud scalability.
+- Advanced enterprise AI agent orchestration.
+- Enterprise Single Sign-On (SSO).
+- Enhanced monitoring and observability.
+- Scalable cloud infrastructure.
 
 ## 👩‍💻 Author
 
@@ -135,6 +190,6 @@ Software Developer | Computer Science Engineering Graduate
 
 ---
 
-⭐ If you like this project, consider giving it a star!
+⭐ If you find this project interesting, consider giving it a star!
 
-**Built with ❤️ using AI and Full-Stack Development.**
+**Built with ❤️ using AI, Full-Stack Development, and Enterprise Workflow Automation.**
